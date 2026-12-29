@@ -1,154 +1,658 @@
+Yeh raha updated **Murtaza & Bahar** ki **Anniversary** website code (`index.html`), jisme ladki ka naam **Momina** se change karke **Bahar** kar diya gaya hai (tab title, cover seal, hero section, wishes box, aur footer sab jagah update ho gaya hai):
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- CHANGE 1: Browser tab title -->
-  <title>Ali Raza &amp; Hafsa — Anniversary</title>
+  <title>Murtaza &amp; Bahar — Anniversary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --sage: #6d7858;
+      --sage-dark: #4f593e;
+      --cream: #f8f1e7;
+      --cream-soft: #fffaf3;
+      --gold: #c4a46b;
+      --text: #3d352a;
+      --muted: #6f6556;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: Georgia, serif;
-      background: #16111c;
-      color: #fdf7ff;
+      font-family: 'DM Sans', sans-serif;
+      background: #e9e0d3;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .phone-wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--cream);
       min-height: 100vh;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+
+    /* ===== 1. COVER / TAP TO OPEN ===== */
+    .cover-screen {
+      position: fixed;
+      inset: 0;
+      max-width: 440px;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 40%),
+        radial-gradient(circle at 80% 75%, rgba(0,0,0,0.12), transparent 45%),
+        var(--sage);
+      z-index: 100;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
-    .card {
-      max-width: 560px;
-      width: 100%;
-      background: #231b2e;
-      border: 1px solid rgba(255, 214, 232, 0.22);
-      border-radius: 20px;
-      padding: 38px 28px;
-      text-align: center;
+
+    .cover-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
-    .tag {
-      display: inline-block;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
+
+    .ribbon-v {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b08d57, #e4c992, #b08d57);
+      box-shadow: 0 0 12px rgba(0,0,0,0.22);
+    }
+
+    .seal-btn {
+      position: relative;
+      z-index: 2;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      border: 4px solid #e6cfa0;
+      background: radial-gradient(circle, #f3e4c5, #d5b47c);
+      color: #4a3a22;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
       letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #f7b5d0;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: 34px;
-      margin-bottom: 12px;
-      font-weight: normal;
-    }
-    .message {
-      font-family: Arial, sans-serif;
-      color: #e2d8ef;
-      line-height: 1.65;
-      margin-bottom: 20px;
-    }
-    .music-bar {
-      margin-bottom: 22px;
-    }
-    .music-btn {
-      font-family: Arial, sans-serif;
-      background: #2f243d;
-      color: #ffd6e8;
-      border: 1px solid rgba(255, 214, 232, 0.35);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.3;
     }
-    .song-caption {
-      font-family: Arial, sans-serif;
+
+    .seal-btn:hover { transform: scale(1.06); }
+    .seal-btn span { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+
+    /* ===== 2. CURTAINS ===== */
+    .curtain-stage {
+      position: fixed;
+      inset: 0;
+      max-width: 440px;
+      margin: 0 auto;
+      z-index: 90;
+      pointer-events: none;
+      display: flex;
+    }
+
+    .curtain {
+      width: 50%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #ead9c3 0px,
+        #f7efe3 20px,
+        #dec8ab 36px
+      );
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: inset -6px 0 18px rgba(0,0,0,0.12);
+    }
+
+    .curtain.right {
+      box-shadow: inset 6px 0 18px rgba(0,0,0,0.12);
+    }
+
+    .curtain-stage.open .curtain.left { transform: translateX(-100%); }
+    .curtain-stage.open .curtain.right { transform: translateX(100%); }
+
+    /* ===== FLOATING MUSIC BUTTON ===== */
+    .music-toggle {
+      position: fixed;
+      bottom: 18px;
+      right: max(18px, calc(50% - 202px));
+      z-index: 80;
+      background: var(--sage-dark);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      padding: 10px 14px;
       font-size: 12px;
-      color: #c8b8dc;
-      margin-top: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
     }
-    .info-box {
-      font-family: Arial, sans-serif;
-      background: #2d233b;
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 26px;
-      text-align: left;
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 46px 26px;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid rgba(196, 164, 107, 0.25);
     }
-    .info-row {
+
+    .serif { font-family: 'Cormorant Garamond', serif; }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--sage-dark);
       margin-bottom: 10px;
     }
-    .info-row:last-child {
-      margin-bottom: 0;
+
+    /* HERO */
+    .hero {
+      padding-top: 68px;
+      padding-bottom: 60px;
+      background: linear-gradient(180deg, #f3e6d3 0%, var(--cream) 100%);
     }
-    .label {
-      color: #f7b5d0;
-      font-weight: bold;
+
+    .heart-dot {
+      font-size: 18px;
+      color: var(--sage-dark);
+      margin-bottom: 14px;
     }
-    .btn {
-      font-family: Arial, sans-serif;
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .couple-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.1;
+      color: #2f2a22;
+    }
+
+    .amp {
+      font-size: 30px;
+      color: var(--gold);
+      margin: 6px 0;
+    }
+
+    .hero-note {
+      margin-top: 22px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* SCRATCH HEART */
+    .scratch-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 32px;
+      margin-bottom: 18px;
+      color: var(--sage-dark);
+    }
+
+    .scratch-wrap {
+      position: relative;
+      width: 240px;
+      height: 220px;
+      margin: 0 auto 20px;
+    }
+
+    .scratch-reveal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream-soft);
+      border: 1.5px solid var(--gold);
+      border-radius: 50% 50% 45% 45% / 45% 45% 55% 55%;
+      padding: 20px;
+    }
+
+    .scratch-reveal small {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .scratch-reveal strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      color: var(--sage-dark);
+      margin: 6px 0 4px;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 240px;
+      height: 220px;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .btn-dark {
       display: inline-block;
-      background: #e36b9e;
-      color: #ffffff;
+      background: var(--sage-dark);
+      color: #fff;
       text-decoration: none;
-      padding: 12px 26px;
-      border-radius: 999px;
-      font-weight: bold;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* COUNTDOWN */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .time-box {
+      background: #fffaf2;
+      border: 1px solid rgba(196, 164, 107, 0.45);
+      border-radius: 10px;
+      padding: 12px 6px;
+    }
+
+    .time-box span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--sage-dark);
+    }
+
+    .time-box label {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* TIMELINE */
+    .timeline {
+      text-align: left;
+      margin-top: 24px;
+      border-left: 2px solid rgba(109, 120, 88, 0.35);
+      padding-left: 20px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sage-dark);
+    }
+
+    .timeline-item h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: #2f2a22;
+    }
+
+    .timeline-item .t-meta {
+      font-size: 12px;
+      color: var(--sage-dark);
+      font-weight: 600;
+      margin: 2px 0;
+    }
+
+    .timeline-item p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* VENUE CARD */
+    .venue-card {
+      background: #fffaf3;
+      border: 1px solid rgba(196, 164, 107, 0.45);
+      border-radius: 14px;
+      padding: 24px 20px;
+      margin-top: 16px;
+    }
+
+    .venue-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 8px 0 18px;
+    }
+
+    /* WISHES FORM */
+    .wish-box textarea {
+      width: 100%;
+      min-height: 92px;
+      border-radius: 10px;
+      border: 1px solid rgba(196, 164, 107, 0.55);
+      background: #fffaf3;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      margin: 14px 0 12px;
+      outline: none;
+    }
+
+    .wish-status {
+      font-size: 13px;
+      color: var(--sage-dark);
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    .footer {
+      padding: 42px 26px 80px;
+      background: #f2e8da;
+    }
+
+    .footer h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .footer .names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--sage-dark);
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="tag">Happy Anniversary</div>
-    <h1>Ali Raza &amp; Hafsa</h1>
-    <p class="message">
-      Har guzarte saal ke saath hamara saath aur gehra hota gaya. Is khaas din ki khushi mein aap sab ko dil se dawat hai.
-    </p>
 
-    <div class="music-bar">
-      <!-- CHANGE: Put your MP3 file name or direct audio link in src="..." -->
-      <audio id="anniversarySong" loop preload="metadata">
-        <source src="anniversary-song.mp3" type="audio/mpeg" />
-      </audio>
-      <button id="toggleMusicBtn" class="music-btn" type="button">
-        Play Anniversary Song
-      </button>
-      <div class="song-caption">Background Song: Your Chosen Track</div>
-    </div>
+  <!-- BACKGROUND SONG: "Aye Ho Meri Zindagi Mein Tum Bahar Ban Ke" -->
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="aye-ho-meri-zindagi.mp3" type="audio/mpeg" />
+  </audio>
 
-    <div class="info-box">
-      <div class="info-row">
-        <span class="label">Date:</span> 17 January
-      </div>
-      <div class="info-row">
-        <span class="label">Location:</span> Hospital Road, near Arsalan AtoZ
-      </div>
-      <!-- CHANGE: Optional time / RSVP -->
-      <div class="info-row">
-        <span class="label">RSVP:</span> +92 300 0000000
-      </div>
-    </div>
-
-    <a class="btn" href="https://maps.google.com/?q=Hospital+Road+near+Arsalan+AtoZ" target="_blank" rel="noopener">
-      Get Directions
-    </a>
+  <!-- 1. COVER SCREEN -->
+  <div class="cover-screen" id="coverScreen">
+    <div class="ribbon-v"></div>
+    <button class="seal-btn" id="openInviteBtn" type="button">
+      TAP TO<br>OPEN
+      <span>Murtaza &amp; Bahar</span>
+    </button>
   </div>
 
-  <script>
-    const song = document.getElementById("anniversarySong");
-    const btn = document.getElementById("toggleMusicBtn");
+  <!-- 2. CURTAINS -->
+  <div class="curtain-stage" id="curtainStage">
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+  </div>
 
-    btn.addEventListener("click", async () => {
+  <!-- FLOATING MUSIC TOGGLE -->
+  <button class="music-toggle" id="musicToggle" type="button">♪ Play Song</button>
+
+  <main class="phone-wrap">
+
+    <!-- 3. HERO -->
+    <section class="hero">
+      <div class="heart-dot">♥</div>
+      <div class="hero-sub">Happy Anniversary</div>
+      <div class="couple-names">
+        Murtaza
+        <div class="amp">&amp;</div>
+        Bahar
+      </div>
+      <p class="hero-note">
+        Har guzarte saal ke saath hamara saath aur gehra hota gaya.
+        Is khaas din ki khushi mein aap sab ko dil se dawat hai.
+      </p>
+      <p style="font-size: 11px; color: var(--sage-dark); margin-top: 14px; letter-spacing: 0.6px;">
+        ♪ Aye Ho Meri Zindagi Mein Tum Bahar Ban Ke
+      </p>
+    </section>
+
+    <!-- 4. SCRATCH TO REVEAL -->
+    <section>
+      <div class="scratch-title">Scratch to Reveal</div>
+      <div class="scratch-wrap">
+        <div class="scratch-reveal">
+          <small>YOU'RE INVITED</small>
+          <strong>17 January</strong>
+          <small>7:00 PM &bull; Anniversary</small>
+        </div>
+        <canvas id="scratchCanvas" width="240" height="220"></canvas>
+      </div>
+      <a href="#venue" class="btn-dark">Save The Date</a>
+    </section>
+
+    <!-- 5. COUNTDOWN & TIMELINE -->
+    <section>
+      <div class="eyebrow">Counting Down</div>
+      <h2 class="serif" style="font-size: 32px; font-style: italic;">Our Special Day</h2>
+
+      <div class="countdown-grid">
+        <div class="time-box"><span id="cdDays">00</span><label>Days</label></div>
+        <div class="time-box"><span id="cdHours">00</span><label>Hours</label></div>
+        <div class="time-box"><span id="cdMins">00</span><label>Mins</label></div>
+        <div class="time-box"><span id="cdSecs">00</span><label>Secs</label></div>
+      </div>
+
+      <h3 class="serif" style="font-size: 30px; font-style: italic; margin-top: 38px;">Program Timeline</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>Guest Arrival</h4>
+          <div class="t-meta">17 January — 7:00 PM</div>
+          <p>Warm welcome and refreshments.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Cake Cutting</h4>
+          <div class="t-meta">17 January — 8:00 PM</div>
+          <p>Celebrating another beautiful year together.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Dinner &amp; Celebration</h4>
+          <div class="t-meta">17 January — 8:30 PM</div>
+          <p>Dinner, memories, and joyful moments.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VENUE & DRESS CODE -->
+    <section id="venue">
+      <div class="eyebrow">Location</div>
+      <h2 class="serif" style="font-size: 32px; font-style: italic;">Venue Details</h2>
+
+      <div class="venue-card">
+        <strong style="font-size: 16px;">Near City Road, Lahore</strong>
+        <p>17 January &bull; 7:00 PM &bull; We look forward to welcoming you with warmth and love.</p>
+        <a class="btn-dark" href="https://maps.google.com/?q=Near+City+Road+Lahore" target="_blank" rel="noopener">
+          View on Google Maps
+        </a>
+      </div>
+
+      <div style="margin-top: 30px;">
+        <div class="eyebrow">Dress Code</div>
+        <p style="font-size: 16px; color: #5f6368; font-weight: 600;">Gray</p>
+      </div>
+    </section>
+
+    <!-- 7. WISHES -->
+    <section class="wish-box">
+      <div class="eyebrow">Your Blessings</div>
+      <h2 class="serif" style="font-size: 30px; font-style: italic;">Leave a Wish</h2>
+      <textarea id="wishInput" placeholder="Write your wishes for Murtaza & Bahar..."></textarea>
+      <button class="btn-dark" id="sendWishBtn" type="button" style="width: 100%;">Send Message</button>
+      <div class="wish-status" id="wishStatus"></div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="footer">
+      <h3>We can't wait to celebrate with you!</h3>
+      <div class="names">Murtaza &amp; Bahar</div>
+      <p style="font-size: 12px; color: var(--muted); margin-top: 6px;">17 January &bull; 7:00 PM &bull; Near City Road, Lahore</p>
+    </footer>
+
+  </main>
+
+  <script>
+    const coverScreen = document.getElementById("coverScreen");
+    const openBtn = document.getElementById("openInviteBtn");
+    const curtainStage = document.getElementById("curtainStage");
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+
+    openBtn.addEventListener("click", () => {
+      coverScreen.classList.add("hidden");
+      setTimeout(() => curtainStage.classList.add("open"), 200);
+      bgMusic.play().then(() => {
+        musicToggle.textContent = "❚❚ Pause Song";
+      }).catch(() => {});
+    });
+
+    musicToggle.addEventListener("click", async () => {
       try {
-        if (song.paused) {
-          await song.play();
-          btn.textContent = "Pause Song";
+        if (bgMusic.paused) {
+          await bgMusic.play();
+          musicToggle.textContent = "❚❚ Pause Song";
         } else {
-          song.pause();
-          btn.textContent = "Play Anniversary Song";
+          bgMusic.pause();
+          musicToggle.textContent = "♪ Play Song";
         }
-      } catch (err) {
-        btn.textContent = "Check Song File / Link";
+      } catch {
+        musicToggle.textContent = "Add MP3 File";
       }
+    });
+
+    const canvas = document.getElementById("scratchCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawHeartScratch() {
+      ctx.save();
+      ctx.beginPath();
+      const w = canvas.width, h = canvas.height;
+      ctx.moveTo(w / 2, h - 22);
+      ctx.bezierCurveTo(w * 0.05, h * 0.65, w * 0.02, h * 0.12, w / 2, h * 0.28);
+      ctx.bezierCurveTo(w * 0.98, h * 0.12, w * 0.95, h * 0.65, w / 2, h - 22);
+      ctx.closePath();
+      ctx.clip();
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#7c8865");
+      grad.addColorStop(1, "#556043");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.font = "italic 20px 'Cormorant Garamond', serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Scratch Here", w / 2, h / 2 + 6);
+      ctx.restore();
+    }
+    drawHeartScratch();
+
+    let isDrawing = false;
+    function scratch(x, y) {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    canvas.addEventListener("mousedown", () => isDrawing = true);
+    window.addEventListener("mouseup", () => isDrawing = false);
+    canvas.addEventListener("mousemove", (e) => {
+      if (!isDrawing) return;
+      const { x, y } = getPos(e);
+      scratch(x, y);
+    });
+    canvas.addEventListener("touchstart", (e) => {
+      isDrawing = true;
+      const { x, y } = getPos(e);
+      scratch(x, y);
+    }, { passive: true });
+    canvas.addEventListener("touchmove", (e) => {
+      if (!isDrawing) return;
+      const { x, y } = getPos(e);
+      scratch(x, y);
+    }, { passive: true });
+    canvas.addEventListener("touchend", () => isDrawing = false);
+
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 0, 17, 19, 0, 0);
+      if (target <= now) target = new Date(now.getFullYear() + 1, 0, 17, 19, 0, 0);
+      const diff = Math.max(0, target - now);
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.getElementById("sendWishBtn").addEventListener("click", () => {
+      const input = document.getElementById("wishInput");
+      const status = document.getElementById("wishStatus");
+      if (!input.value.trim()) {
+        status.textContent = "Pehle apna wish message likhein.";
+        return;
+      }
+      status.textContent = "Shukriya! Aapka wish message add ho gaya hai.";
+      input.value = "";
     });
   </script>
 </body>
 </html>
+
+```
