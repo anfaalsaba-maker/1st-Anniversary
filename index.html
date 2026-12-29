@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- CHANGE 1: Browser tab title -->
+  <title>Ali Raza &amp; Hafsa — Anniversary</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, serif;
+      background: #16111c;
+      color: #fdf7ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: #231b2e;
+      border: 1px solid rgba(255, 214, 232, 0.22);
+      border-radius: 20px;
+      padding: 38px 28px;
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f7b5d0;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 34px;
+      margin-bottom: 12px;
+      font-weight: normal;
+    }
+    .message {
+      font-family: Arial, sans-serif;
+      color: #e2d8ef;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+    .info-box {
+      font-family: Arial, sans-serif;
+      background: #2d233b;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 26px;
+      text-align: left;
+    }
+    .info-row {
+      margin-bottom: 10px;
+    }
+    .info-row:last-child {
+      margin-bottom: 0;
+    }
+    .label {
+      color: #f7b5d0;
+      font-weight: bold;
+    }
+    .btn {
+      font-family: Arial, sans-serif;
+      display: inline-block;
+      background: #e36b9e;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- CHANGE 2: Event badge / label -->
+    <div class="tag">Happy Anniversary</div>
+
+    <!-- CHANGE 3: Couple names -->
+    <h1>Ali Raza &amp; Hafsa</h1>
+
+    <!-- CHANGE 4: Anniversary wish / message -->
+    <p class="message">
+      Har guzarte saal ke saath hamara saath aur gehra hota gaya. Is khaas din ki khushi mein aap sab ko dil se dawat hai.
+    </p>
+
+    <div class="info-box">
+      <!-- CHANGE 5: Date (and optional time/year) -->
+      <div class="info-row">
+        <span class="label">Date:</span> 17 January
+      </div>
+
+      <!-- CHANGE 6: Location / Venue -->
+      <div class="info-row">
+        <span class="label">Location:</span> Hospital Road
+      </div>
+
+      <!-- CHANGE 7: Optional contact / RSVP -->
+      <div class="info-row">
+        <span class="label">RSVP:</span> +92 300 0000000
+      </div>
+    </div>
+
+    <!-- CHANGE 8: Map link (replace with exact Google Maps link) -->
+    <a class="btn" href="https://maps.google.com/?q=Hospital+Road" target="_blank" rel="noopener">
+      Open Location
+    </a>
+  </div>
+</body>
+</html>
