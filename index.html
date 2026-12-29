@@ -44,7 +44,26 @@
       font-family: Arial, sans-serif;
       color: #e2d8ef;
       line-height: 1.65;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+    }
+    .music-bar {
+      margin-bottom: 22px;
+    }
+    .music-btn {
+      font-family: Arial, sans-serif;
+      background: #2f243d;
+      color: #ffd6e8;
+      border: 1px solid rgba(255, 214, 232, 0.35);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .song-caption {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #c8b8dc;
+      margin-top: 8px;
     }
     .info-box {
       font-family: Arial, sans-serif;
@@ -89,6 +108,18 @@
       Har guzarte saal ke saath hamara saath aur gehra hota gaya. Is khaas din ki khushi mein aap sab ko dil se dawat hai.
     </p>
 
+    <div class="music-bar">
+      <!-- CHANGE 9: Put your song/audio file path or direct MP3 URL in src="..." -->
+      <audio id="anniversarySong" loop preload="metadata">
+        <source src="anniversary-song.mp3" type="audio/mpeg" />
+      </audio>
+      <button id="toggleMusicBtn" class="music-btn" type="button">
+        Play Anniversary Song
+      </button>
+      <!-- CHANGE 10: Song title shown below button -->
+      <div class="song-caption">Background Song: Your Chosen Track</div>
+    </div>
+
     <div class="info-box">
       <!-- CHANGE 5: Date (and optional time/year) -->
       <div class="info-row">
@@ -111,5 +142,24 @@
       Open Location
     </a>
   </div>
+
+  <script>
+    const song = document.getElementById("anniversarySong");
+    const btn = document.getElementById("toggleMusicBtn");
+
+    btn.addEventListener("click", async () => {
+      try {
+        if (song.paused) {
+          await song.play();
+          btn.textContent = "Pause Song";
+        } else {
+          song.pause();
+          btn.textContent = "Play Anniversary Song";
+        }
+      } catch (err) {
+        btn.textContent = "Check Song File / Link";
+      }
+    });
+  </script>
 </body>
 </html>
